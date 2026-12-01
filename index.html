@@ -63,6 +63,13 @@ ul.pts{margin:10px 0 0;padding-left:20px}ul.pts li{margin:6px 0}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
 .btn.fill{background:var(--line);color:#fff}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:-6px -6px 16px}
+.shots img{width:100%;aspect-ratio:5/6;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--rule);display:block;background:var(--soft)}
+.chat{background:light-dark(#dfe7ef,#0e141b);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.chat .msg{background:var(--paper);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:14px;line-height:1.5;max-width:420px;white-space:pre-line;box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.chat .msg b{color:var(--acc)}
+.chat .cap{font-size:13px;color:var(--mute)}
+.chat .btnrow{display:flex;gap:6px;margin-top:8px}.chat .btnrow span{flex:1;text-align:center;font-size:13px;padding:6px;border-radius:8px;background:var(--soft);border:1px solid var(--rule)}
 /* 카드 */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 .card{border:1px solid var(--rule);border-radius:14px;padding:22px;background:var(--paper);display:flex;flex-direction:column}
@@ -131,6 +138,17 @@ footer{border-top:1px solid var(--rule)}
     <div class="state">
      <div><h4>지금 되는 것</h4><ul><li>단위 테스트 32개 통과</li><li>가짜 응답으로 알림 흐름 시연</li><li>TAGO 실제 호출·텔레그램 발송 각각 확인</li></ul></div>
      <div class="todo"><h4>다음 할 일</h4><ul><li>실제 하교 1회 전체 시험 + 녹화</li><li>10분 전 “슬슬 준비” 알림</li><li>지도 캡처 → AI 경로 읽기</li></ul></div>
+    </div>
+    <div class="chat" aria-label="텔레그램 알림 예시">
+     <div class="cap">텔레그램 알림 예시 — <code>python3 main.py --mock --once</code> 문구는 가짜 버스 응답으로 돌린 실행 출력 그대로, 버튼은 실제 봇이 붙이는 [탔어요]/[놓쳤어요]</div>
+     <div class="msg"><b>🔔 18:41 지금 출발하세요</b>
+A안 · 체육관 · 999번 18:49 도착 예정
+충주역 19:07 도착 예상<div class="btnrow"><span>탔어요</span><span>놓쳤어요</span></div></div>
+     <div class="msg"><b>혹시 놓치셨나요?</b>
+다음 999번 20:32 (시간표) → 충주역 20:50
+B안 112번 19:09 (농협 건너편, 18:52까지 출발) → 충주역 19:23
+→ B안: 12분 늦을 수 있어요 (B안이 더 빠름)
+19:21 기차를 놓칠 수 있어요 · 택시를 고려하세요</div>
     </div>
     <div class="btns"><a class="btn fill" href="https://github.com/jmsin04-commits/commute-alert">GitHub 저장소</a></div>
    </div>
@@ -204,17 +222,17 @@ footer{border-top:1px solid var(--rule)}
   {id:'p-chungji',t:'충주캠퍼스 골목지도 · KNUT 레일패스',w:'10.20 – 11.17 · 커밋 13개',
    p:'학생들이 조사한 맛집 94곳과 숨은장소 87곳을 지역·태그로 골라 보는 휴대폰용 웹앱. 승차권 디자인에 “랜덤 발권”으로 갈 곳을 뽑아 줍니다.',
    pts:['엑셀 → JSON 변환 스크립트로 데이터 관리','주소 → 좌표 변환(네이버 지도 API)','여러 필터 겹쳐 고르기 · 검색 · 즐겨찾기 · 공유','홈 화면에 추가하면 앱처럼 실행(PWA)'],
-   tags:['HTML/CSS/JS','Python','PWA'],demo:'https://jmsin04-commits.github.io/chungjimap/app.html',repo:'chungjimap'},
+   tags:['HTML/CSS/JS','Python','PWA'],demo:'https://jmsin04-commits.github.io/chungjimap/app.html',repo:'chungjimap',img:[['chungji-home.png','레일패스 홈 화면: 승강장과 호차 메뉴'],['chungji-alley.png','골목지도: 지역·태그 필터와 맛집 목록']]},
   {id:'p-dating',t:'설레임 소개팅',w:'10.21 – 10.28 · 커밋 21개',
    p:'조건으로 사람을 찾아 서로 ♥하면 매칭되고 1:1 실시간 채팅을 하는 웹앱.',
    pts:['Supabase 이메일 로그인 · DB · 사진 저장소 · 실시간 채팅','나이 제한(19–35세)을 화면과 서버 양쪽에서 검사','데모 모드: 가짜 프로필 43명 + 자동 답장','로컬 LLM(EXAONE 2.4B) 서버로 프로필대로 대답하는 채팅 상대'],
-   tags:['JavaScript','Supabase','Flask','로컬 LLM'],demo:'https://jmsin04-commits.github.io/datingapp/',repo:'datingapp'},
+   tags:['JavaScript','Supabase','Flask','로컬 LLM'],demo:'https://jmsin04-commits.github.io/datingapp/',repo:'datingapp',img:[['dating.png','프로필 만들기 화면']]},
   {id:'p-balance',t:'밸런스 게임',w:'10.07 · 커밋 8개',
    p:'둘 중 하나를 고르면 다른 사람들의 선택 비율을 바로 보여 주는 웹 게임. 첫 배포 프로젝트입니다.',
    pts:['Supabase DB로 투표 집계','같은 브라우저에서 질문당 1회만 집계','GitHub Pages 무료 배포'],
-   tags:['HTML/JS','Supabase','SQL'],demo:'https://jmsin04-commits.github.io/balance-game/',repo:'balance-game'}
+   tags:['HTML/JS','Supabase','SQL'],demo:'https://jmsin04-commits.github.io/balance-game/',repo:'balance-game',img:[['balance.png','질문 화면: 두 선택지 중 하나 고르기']]}
  ];
- document.getElementById('cards').innerHTML=cards.map(c=>`<article class="card" id="${c.id}"><i class="no" aria-hidden="true"></i><h3>${esc(c.t)}</h3><div class="when">${esc(c.w)}</div><p>${esc(c.p)}</p><ul class="pts">${c.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:12px">${c.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><div class="btns"><a class="btn fill" href="${c.demo}">데모 열기</a><a class="btn" href="https://github.com/jmsin04-commits/${c.repo}">코드</a></div></article>`).join('');
+ document.getElementById('cards').innerHTML=cards.map(c=>`<article class="card" id="${c.id}"><div class="shots">${c.img.map(([f,a])=>`<img src="img/${f}" alt="${esc(a)}" loading="lazy">`).join('')}</div><h3>${esc(c.t)}</h3><div class="when">${esc(c.w)}</div><p>${esc(c.p)}</p><ul class="pts">${c.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div style="margin-top:12px">${c.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><div class="btns"><a class="btn fill" href="${c.demo}">데모 열기</a><a class="btn" href="https://github.com/jmsin04-commits/${c.repo}">코드</a></div></article>`).join('');
 
  const rows=[
   ['언어','Python, JavaScript, HTML/CSS, SQL','전체'],
